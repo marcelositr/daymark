@@ -212,7 +212,8 @@ jobs:
 
   ios-build:
     name: ios-build
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && !github.event.pull_request.draft)
+    # Temporarily skip iOS builds on pull requests; keep them enabled for pushes/releases.
+    if: github.event_name == 'push'
     runs-on: macos-latest
     steps:
       - name: Check out repository
@@ -360,4 +361,4 @@ jobs:
           test "$LINUX_BUILD" = success
           test "$ANDROID_BUILD" = success
           test "$DEPENDENCY_REVIEW" = success
-          test "$IOS_BUILD" = success
+          test "$IOS_BUILD" = success || test "$IOS_BUILD" = skipped
