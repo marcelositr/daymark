@@ -23,7 +23,6 @@ final class NativeExportFileGateway implements ExportFileGateway {
       final Uri? destination = await FilePicker.saveFile(
         dialogTitle: dialogTitle,
         fileName: suggestedName,
-        type: FileType.any,
         bytes: bytes,
       );
       return destination != null;
