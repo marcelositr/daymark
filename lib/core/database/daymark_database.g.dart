@@ -4722,7 +4722,16 @@ class $JournalMetadataTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<JournalMetadata, JournalMetadataData>(table),
+                  BaseReferences<
+                    _$DaymarkDatabase,
+                    JournalMetadata,
+                    JournalMetadataData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -5045,7 +5054,12 @@ class $LogsTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), $LogsReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<Logs, Log>(table),
+                  $LogsReferences(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback:
               ({entryPlacementsRefs = false, indexItemsRefs = false}) {
@@ -5059,7 +5073,12 @@ class $LogsTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (entryPlacementsRefs)
-                        await $_getPrefetchedData<Log, Logs, EntryPlacement>(
+                        await $_getPrefetchedDataByColumns<
+                          Log,
+                          Logs,
+                          EntryPlacement,
+                          EntryPlacements
+                        >(
                           currentTable: table,
                           referencedTable: $LogsReferences
                               ._entryPlacementsRefsTable(db),
@@ -5068,24 +5087,25 @@ class $LogsTableManager
                             table,
                             p0,
                           ).entryPlacementsRefs,
-                          referencedItemsForCurrentItem: (
-                            item,
-                            referencedItems,
-                          ) => referencedItems.where((e) => e.logId == item.id),
+                          currentColumn: 'id',
+                          referencedColumn: 'log_id',
                           typedResults: items,
                         ),
                       if (indexItemsRefs)
-                        await $_getPrefetchedData<Log, Logs, IndexItem>(
+                        await $_getPrefetchedDataByColumns<
+                          Log,
+                          Logs,
+                          IndexItem,
+                          IndexItems
+                        >(
                           currentTable: table,
                           referencedTable: $LogsReferences._indexItemsRefsTable(
                             db,
                           ),
                           managerFromTypedResult: (p0) =>
                               $LogsReferences(db, table, p0).indexItemsRefs,
-                          referencedItemsForCurrentItem: (
-                            item,
-                            referencedItems,
-                          ) => referencedItems.where((e) => e.logId == item.id),
+                          currentColumn: 'id',
+                          referencedColumn: 'log_id',
                           typedResults: items,
                         ),
                     ];
@@ -5483,8 +5503,10 @@ class $CollectionsTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $CollectionsReferences(db, table, e)),
+                (e) => (
+                  e.readTable<Collections, Collection>(table),
+                  $CollectionsReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -5504,10 +5526,11 @@ class $CollectionsTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (entryPlacementsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Collection,
                           Collections,
-                          EntryPlacement
+                          EntryPlacement,
+                          EntryPlacements
                         >(
                           currentTable: table,
                           referencedTable: $CollectionsReferences
@@ -5518,17 +5541,16 @@ class $CollectionsTableManager
                                 table,
                                 p0,
                               ).entryPlacementsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.collectionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'collection_id',
                           typedResults: items,
                         ),
                       if (collectionReferencesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Collection,
                           Collections,
-                          CollectionReference
+                          CollectionReference,
+                          CollectionReferences
                         >(
                           currentTable: table,
                           referencedTable: $CollectionsReferences
@@ -5539,17 +5561,16 @@ class $CollectionsTableManager
                                 table,
                                 p0,
                               ).collectionReferencesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.collectionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'collection_id',
                           typedResults: items,
                         ),
                       if (indexItemsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Collection,
                           Collections,
-                          IndexItem
+                          IndexItem,
+                          IndexItems
                         >(
                           currentTable: table,
                           referencedTable: $CollectionsReferences
@@ -5560,10 +5581,8 @@ class $CollectionsTableManager
                                 table,
                                 p0,
                               ).indexItemsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.collectionId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'collection_id',
                           typedResults: items,
                         ),
                     ];
@@ -6002,7 +6021,10 @@ class $EntriesTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (e.readTable(table), $EntriesReferences(db, table, e)),
+                (e) => (
+                  e.readTable<Entries, Entry>(table),
+                  $EntriesReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -6022,10 +6044,11 @@ class $EntriesTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (entryPlacementsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Entry,
                           Entries,
-                          EntryPlacement
+                          EntryPlacement,
+                          EntryPlacements
                         >(
                           currentTable: table,
                           referencedTable: $EntriesReferences
@@ -6035,17 +6058,16 @@ class $EntriesTableManager
                             table,
                             p0,
                           ).entryPlacementsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.entryId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
                       if (collectionReferencesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Entry,
                           Entries,
-                          CollectionReference
+                          CollectionReference,
+                          CollectionReferences
                         >(
                           currentTable: table,
                           referencedTable: $EntriesReferences
@@ -6055,17 +6077,16 @@ class $EntriesTableManager
                             table,
                             p0,
                           ).collectionReferencesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.entryId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
                       if (entrySignifiersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           Entry,
                           Entries,
-                          EntrySignifier
+                          EntrySignifier,
+                          EntrySignifiers
                         >(
                           currentTable: table,
                           referencedTable: $EntriesReferences
@@ -6075,10 +6096,8 @@ class $EntriesTableManager
                             table,
                             p0,
                           ).entrySignifiersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.entryId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'entry_id',
                           typedResults: items,
                         ),
                     ];
@@ -6529,7 +6548,7 @@ class $EntryPlacementsTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<EntryPlacements, EntryPlacement>(table),
                   $EntryPlacementsReferences(db, table, e),
                 ),
               )
@@ -6937,8 +6956,10 @@ class $MigrationsTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $MigrationsReferences(db, table, e)),
+                (e) => (
+                  e.readTable<Migrations, Migration>(table),
+                  $MigrationsReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -7322,7 +7343,7 @@ class $CollectionReferencesTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<CollectionReferences, CollectionReference>(table),
                   $CollectionReferencesReferences(db, table, e),
                 ),
               )
@@ -7668,8 +7689,10 @@ class $SignifiersTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $SignifiersReferences(db, table, e)),
+                (e) => (
+                  e.readTable<Signifiers, Signifier>(table),
+                  $SignifiersReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({entrySignifiersRefs = false}) {
@@ -7682,10 +7705,11 @@ class $SignifiersTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (entrySignifiersRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       Signifier,
                       Signifiers,
-                      EntrySignifier
+                      EntrySignifier,
+                      EntrySignifiers
                     >(
                       currentTable: table,
                       referencedTable: $SignifiersReferences
@@ -7695,10 +7719,8 @@ class $SignifiersTableManager
                         table,
                         p0,
                       ).entrySignifiersRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.signifierId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'signifier_id',
                       typedResults: items,
                     ),
                 ];
@@ -7984,7 +8006,7 @@ class $EntrySignifiersTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<EntrySignifiers, EntrySignifier>(table),
                   $EntrySignifiersReferences(db, table, e),
                 ),
               )
@@ -8380,8 +8402,10 @@ class $IndexItemsTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $IndexItemsReferences(db, table, e)),
+                (e) => (
+                  e.readTable<IndexItems, IndexItem>(table),
+                  $IndexItemsReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({logId = false, collectionId = false}) {
@@ -8753,7 +8777,10 @@ class $TrackersTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) => (e.readTable(table), $TrackersReferences(db, table, e)),
+                (e) => (
+                  e.readTable<Trackers, Tracker>(table),
+                  $TrackersReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({trackerMarksRefs = false}) {
@@ -8764,14 +8791,19 @@ class $TrackersTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (trackerMarksRefs)
-                    await $_getPrefetchedData<Tracker, Trackers, TrackerMark>(
+                    await $_getPrefetchedDataByColumns<
+                      Tracker,
+                      Trackers,
+                      TrackerMark,
+                      TrackerMarks
+                    >(
                       currentTable: table,
                       referencedTable: $TrackersReferences
                           ._trackerMarksRefsTable(db),
                       managerFromTypedResult: (p0) =>
                           $TrackersReferences(db, table, p0).trackerMarksRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.trackerId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'tracker_id',
                       typedResults: items,
                     ),
                 ];
@@ -9042,8 +9074,10 @@ class $TrackerMarksTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $TrackerMarksReferences(db, table, e)),
+                (e) => (
+                  e.readTable<TrackerMarks, TrackerMark>(table),
+                  $TrackerMarksReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback: ({trackerId = false}) {
