@@ -6,6 +6,7 @@ Daymark currently releases for:
 
 - Linux x64: Debian package and AppImage
 - Android: signed APK
+- iOS: unsigned CI build for sideloading after re-signing
 
 Release promotion is explicit. A successful CI run does not create or approve a release.
 
@@ -124,7 +125,7 @@ Before tagging, record the exact source commit and verify that the final artifac
 Recommended tag shape:
 
 ```text
-v1.0.0-beta.N
+v1.0.0
 ```
 
 Prerelease tags should be marked as prereleases on GitHub.

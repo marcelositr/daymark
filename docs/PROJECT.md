@@ -38,7 +38,7 @@ Daymark-specific adaptations must remain explicit adaptations rather than being 
 
 ## Current development posture
 
-The product is in prerelease stabilization toward 1.0. Development should favor correctness, security, compatibility, method fidelity, accessibility, localization, packaging, and documentation over feature expansion.
+The product reached its stable 1.0 release on 2026-12-30. Development should favor correctness, security, compatibility, method fidelity, accessibility, localization, packaging, and documentation over feature expansion.
 
 Changes that materially expand product scope require an explicit maintainer decision before implementation.
 
