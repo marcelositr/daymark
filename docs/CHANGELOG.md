@@ -2,6 +2,15 @@
 
 This file summarizes published Daymark releases and notable unreleased product changes. Detailed implementation history remains in Git commits and pull requests.
 
+## 1.0.0 — 2026-12-30
+
+First stable release. Daymark leaves prerelease after the beta.4 stabilization period.
+
+- same journal feature set, encrypted local database, Backup / Restore, and Open Export as beta.4
+- dependencies brought current (Drift 2.36, file_picker 13.6.3, go_router 18.2.1) with regenerated Drift artifacts
+- documentation synchronized with the published platforms, including the unsigned iOS sideload build
+- database schema v2, backup format, and Android signing lineage unchanged from the beta line
+
 ## 1.0.0-beta.4 — 2026-10-08
 
 - added an unsigned iOS CI build suitable for sideloading after re-signing
