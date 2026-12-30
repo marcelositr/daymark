@@ -349,7 +349,7 @@ class Logs extends Table with TableInfo<Logs, LogsData> {
   }
 
   @override
-  List<String> get customConstraints => const ['UNIQUE(kind, period_start)'];
+  List<String> get customConstraints => const ['UNIQUE (kind, period_start)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -912,7 +912,7 @@ class Entries extends Table with TableInfo<Entries, EntriesData> {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK((entry_type = \'task\' AND task_state IS NOT NULL)OR(entry_type IN (\'event\', \'note\') AND task_state IS NULL))',
+    'CHECK ((entry_type = \'task\' AND task_state IS NOT NULL) OR (entry_type IN (\'event\', \'note\') AND task_state IS NULL))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1166,7 +1166,7 @@ class EntryPlacements extends Table
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints:
-        'NOT NULL PRIMARY KEY REFERENCES entries(id)ON DELETE CASCADE',
+        'NOT NULL PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> logId = GeneratedColumn<String>(
     'log_id',
@@ -1174,7 +1174,7 @@ class EntryPlacements extends Table
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES logs(id)ON DELETE RESTRICT',
+    $customConstraints: 'REFERENCES logs(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> collectionId = GeneratedColumn<String>(
     'collection_id',
@@ -1182,7 +1182,7 @@ class EntryPlacements extends Table
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES collections(id)ON DELETE RESTRICT',
+    $customConstraints: 'REFERENCES collections(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<int> ordinal = GeneratedColumn<int>(
     'ordinal',
@@ -1263,9 +1263,9 @@ class EntryPlacements extends Table
 
   @override
   List<String> get customConstraints => const [
-    'CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))',
-    'CHECK(collection_id IS NULL OR monthly_section IS NULL)',
-    'CHECK((monthly_section = \'calendar\' AND monthly_calendar_date IS NOT NULL)OR(monthly_section IS NULL AND monthly_calendar_date IS NULL)OR(monthly_section = \'tasks\' AND monthly_calendar_date IS NULL))',
+    'CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))',
+    'CHECK (collection_id IS NULL OR monthly_section IS NULL)',
+    'CHECK ((monthly_section = \'calendar\' AND monthly_calendar_date IS NOT NULL) OR (monthly_section IS NULL AND monthly_calendar_date IS NULL) OR (monthly_section = \'tasks\' AND monthly_calendar_date IS NULL))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1557,7 +1557,7 @@ class Migrations extends Table with TableInfo<Migrations, MigrationsData> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
     $customConstraints:
-        'NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT',
+        'NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> destinationEntryId =
       GeneratedColumn<String>(
@@ -1567,7 +1567,7 @@ class Migrations extends Table with TableInfo<Migrations, MigrationsData> {
         type: DriftSqlType.string,
         requiredDuringInsert: true,
         $customConstraints:
-            'NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT',
+            'NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT',
       );
   late final GeneratedColumn<String> kind = GeneratedColumn<String>(
     'kind',
@@ -1635,7 +1635,7 @@ class Migrations extends Table with TableInfo<Migrations, MigrationsData> {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK(source_entry_id <> destination_entry_id)',
+    'CHECK (source_entry_id <> destination_entry_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1869,7 +1869,7 @@ class CollectionReferences extends Table
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES collections(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES collections(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> entryId = GeneratedColumn<String>(
     'entry_id',
@@ -1877,7 +1877,7 @@ class CollectionReferences extends Table
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES entries(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES entries(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> ordinal = GeneratedColumn<int>(
     'ordinal',
@@ -1948,8 +1948,8 @@ class CollectionReferences extends Table
   bool get withoutRowId => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(collection_id, entry_id)',
-    'UNIQUE(collection_id, ordinal)',
+    'PRIMARY KEY (collection_id, entry_id)',
+    'UNIQUE (collection_id, ordinal)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2242,7 +2242,7 @@ class Signifiers extends Table with TableInfo<Signifiers, SignifiersData> {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK((kind = \'builtin\' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL)OR(kind = \'custom\' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))',
+    'CHECK ((kind = \'builtin\' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL) OR (kind = \'custom\' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2507,7 +2507,7 @@ class EntrySignifiers extends Table
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES entries(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES entries(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> signifierId = GeneratedColumn<String>(
     'signifier_id',
@@ -2515,7 +2515,7 @@ class EntrySignifiers extends Table
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES signifiers(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES signifiers(id) ON DELETE CASCADE',
   );
   @override
   List<GeneratedColumn> get $columns => [entryId, signifierId];
@@ -2550,7 +2550,7 @@ class EntrySignifiers extends Table
   bool get withoutRowId => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(entry_id, signifier_id)',
+    'PRIMARY KEY (entry_id, signifier_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -2709,7 +2709,7 @@ class IndexItems extends Table with TableInfo<IndexItems, IndexItemsData> {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES logs(id)ON DELETE RESTRICT',
+    $customConstraints: 'REFERENCES logs(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> collectionId = GeneratedColumn<String>(
     'collection_id',
@@ -2717,7 +2717,7 @@ class IndexItems extends Table with TableInfo<IndexItems, IndexItemsData> {
     true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    $customConstraints: 'REFERENCES collections(id)ON DELETE RESTRICT',
+    $customConstraints: 'REFERENCES collections(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
     'created_at',
@@ -2776,7 +2776,7 @@ class IndexItems extends Table with TableInfo<IndexItems, IndexItemsData> {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))',
+    'CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3131,8 +3131,8 @@ class Trackers extends Table with TableInfo<Trackers, TrackersData> {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK(planned_end_date >= start_date)',
-    'CHECK(ended_date IS NULL OR(ended_date >= start_date AND ended_date <= planned_end_date))',
+    'CHECK (planned_end_date >= start_date)',
+    'CHECK (ended_date IS NULL OR (ended_date >= start_date AND ended_date <= planned_end_date))',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -3441,7 +3441,7 @@ class TrackerMarks extends Table
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES trackers(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES trackers(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> methodDate = GeneratedColumn<String>(
     'method_date',
@@ -3526,7 +3526,7 @@ class TrackerMarks extends Table
   bool get withoutRowId => true;
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(tracker_id, method_date)',
+    'PRIMARY KEY (tracker_id, method_date)',
   ];
   @override
   bool get dontWriteConstraints => true;

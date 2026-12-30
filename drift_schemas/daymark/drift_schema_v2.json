@@ -119,7 +119,7 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "UNIQUE(kind, period_start)"
+          "UNIQUE (kind, period_start)"
         ],
         "unique_keys": [
           [
@@ -259,7 +259,7 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK((entry_type = 'task' AND task_state IS NOT NULL)OR(entry_type IN ('event', 'note') AND task_state IS NULL))"
+          "CHECK ((entry_type = 'task' AND task_state IS NOT NULL) OR (entry_type IN ('event', 'note') AND task_state IS NULL))"
         ]
       }
     },
@@ -280,7 +280,7 @@
             "getter_name": "entryId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL PRIMARY KEY REFERENCES entries(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -303,7 +303,7 @@
             "getter_name": "logId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "REFERENCES logs(id)ON DELETE RESTRICT",
+            "customConstraints": "REFERENCES logs(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -325,7 +325,7 @@
             "getter_name": "collectionId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "REFERENCES collections(id)ON DELETE RESTRICT",
+            "customConstraints": "REFERENCES collections(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -376,9 +376,9 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))",
-          "CHECK(collection_id IS NULL OR monthly_section IS NULL)",
-          "CHECK((monthly_section = 'calendar' AND monthly_calendar_date IS NOT NULL)OR(monthly_section IS NULL AND monthly_calendar_date IS NULL)OR(monthly_section = 'tasks' AND monthly_calendar_date IS NULL))"
+          "CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))",
+          "CHECK (collection_id IS NULL OR monthly_section IS NULL)",
+          "CHECK ((monthly_section = 'calendar' AND monthly_calendar_date IS NOT NULL) OR (monthly_section IS NULL AND monthly_calendar_date IS NULL) OR (monthly_section = 'tasks' AND monthly_calendar_date IS NULL))"
         ]
       }
     },
@@ -437,7 +437,7 @@
             "getter_name": "sourceEntryId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT",
+            "customConstraints": "NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -460,7 +460,7 @@
             "getter_name": "destinationEntryId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT",
+            "customConstraints": "NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -502,7 +502,7 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK(source_entry_id <> destination_entry_id)"
+          "CHECK (source_entry_id <> destination_entry_id)"
         ]
       }
     },
@@ -522,7 +522,7 @@
             "getter_name": "collectionId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL REFERENCES collections(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL REFERENCES collections(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -544,7 +544,7 @@
             "getter_name": "entryId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL REFERENCES entries(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL REFERENCES entries(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -585,8 +585,8 @@
         "is_virtual": false,
         "without_rowid": true,
         "constraints": [
-          "PRIMARY KEY(collection_id, entry_id)",
-          "UNIQUE(collection_id, ordinal)"
+          "PRIMARY KEY (collection_id, entry_id)",
+          "UNIQUE (collection_id, ordinal)"
         ],
         "explicit_pk": [
           "collection_id",
@@ -676,7 +676,7 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK((kind = 'builtin' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL)OR(kind = 'custom' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))"
+          "CHECK ((kind = 'builtin' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL) OR (kind = 'custom' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))"
         ]
       }
     },
@@ -696,7 +696,7 @@
             "getter_name": "entryId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL REFERENCES entries(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL REFERENCES entries(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -718,7 +718,7 @@
             "getter_name": "signifierId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL REFERENCES signifiers(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL REFERENCES signifiers(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -739,7 +739,7 @@
         "is_virtual": false,
         "without_rowid": true,
         "constraints": [
-          "PRIMARY KEY(entry_id, signifier_id)"
+          "PRIMARY KEY (entry_id, signifier_id)"
         ],
         "explicit_pk": [
           "entry_id",
@@ -787,7 +787,7 @@
             "getter_name": "logId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "REFERENCES logs(id)ON DELETE RESTRICT",
+            "customConstraints": "REFERENCES logs(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -809,7 +809,7 @@
             "getter_name": "collectionId",
             "moor_type": "string",
             "nullable": true,
-            "customConstraints": "REFERENCES collections(id)ON DELETE RESTRICT",
+            "customConstraints": "REFERENCES collections(id) ON DELETE RESTRICT",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -840,7 +840,7 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))"
+          "CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))"
         ]
       }
     },
@@ -966,8 +966,8 @@
         "is_virtual": false,
         "without_rowid": false,
         "constraints": [
-          "CHECK(planned_end_date >= start_date)",
-          "CHECK(ended_date IS NULL OR(ended_date >= start_date AND ended_date <= planned_end_date))"
+          "CHECK (planned_end_date >= start_date)",
+          "CHECK (ended_date IS NULL OR (ended_date >= start_date AND ended_date <= planned_end_date))"
         ]
       }
     },
@@ -1000,7 +1000,7 @@
             "getter_name": "trackerId",
             "moor_type": "string",
             "nullable": false,
-            "customConstraints": "NOT NULL REFERENCES trackers(id)ON DELETE CASCADE",
+            "customConstraints": "NOT NULL REFERENCES trackers(id) ON DELETE CASCADE",
             "default_dart": null,
             "default_client_dart": null,
             "dsl_features": [
@@ -1061,7 +1061,7 @@
         "is_virtual": false,
         "without_rowid": true,
         "constraints": [
-          "PRIMARY KEY(tracker_id, method_date)"
+          "PRIMARY KEY (tracker_id, method_date)"
         ],
         "explicit_pk": [
           "tracker_id",
@@ -1099,7 +1099,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"logs\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"kind\" TEXT NOT NULL CHECK (kind IN ('daily', 'monthly', 'future')), \"period_start\" TEXT NOT NULL CHECK (length(period_start) = 10), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), UNIQUE(kind, period_start));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"logs\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"kind\" TEXT NOT NULL CHECK (kind IN ('daily', 'monthly', 'future')), \"period_start\" TEXT NOT NULL CHECK (length(period_start) = 10), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), UNIQUE (kind, period_start));"
         }
       ]
     },
@@ -1117,7 +1117,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"entries\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"entry_type\" TEXT NOT NULL CHECK (entry_type IN ('task', 'event', 'note')), \"task_state\" TEXT CHECK (task_state IN ('open', 'completed', 'migrated', 'scheduled', 'discarded')), \"content\" TEXT NOT NULL CHECK (length(trim(content)) > 0), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), CHECK((entry_type = 'task' AND task_state IS NOT NULL)OR(entry_type IN ('event', 'note') AND task_state IS NULL)));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"entries\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"entry_type\" TEXT NOT NULL CHECK (entry_type IN ('task', 'event', 'note')), \"task_state\" TEXT CHECK (task_state IN ('open', 'completed', 'migrated', 'scheduled', 'discarded')), \"content\" TEXT NOT NULL CHECK (length(trim(content)) > 0), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), CHECK ((entry_type = 'task' AND task_state IS NOT NULL) OR (entry_type IN ('event', 'note') AND task_state IS NULL)));"
         }
       ]
     },
@@ -1126,7 +1126,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"entry_placements\" (\"entry_id\" TEXT NOT NULL PRIMARY KEY REFERENCES entries(id)ON DELETE CASCADE, \"log_id\" TEXT REFERENCES logs(id)ON DELETE RESTRICT, \"collection_id\" TEXT REFERENCES collections(id)ON DELETE RESTRICT, \"ordinal\" INTEGER NOT NULL CHECK (ordinal >= 0), \"monthly_section\" TEXT CHECK (monthly_section IN ('calendar', 'tasks')), \"monthly_calendar_date\" TEXT CHECK (monthly_calendar_date IS NULL OR length(monthly_calendar_date) = 10), CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL)), CHECK(collection_id IS NULL OR monthly_section IS NULL), CHECK((monthly_section = 'calendar' AND monthly_calendar_date IS NOT NULL)OR(monthly_section IS NULL AND monthly_calendar_date IS NULL)OR(monthly_section = 'tasks' AND monthly_calendar_date IS NULL)));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"entry_placements\" (\"entry_id\" TEXT NOT NULL PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE, \"log_id\" TEXT REFERENCES logs(id) ON DELETE RESTRICT, \"collection_id\" TEXT REFERENCES collections(id) ON DELETE RESTRICT, \"ordinal\" INTEGER NOT NULL CHECK (ordinal >= 0), \"monthly_section\" TEXT CHECK (monthly_section IN ('calendar', 'tasks')), \"monthly_calendar_date\" TEXT CHECK (monthly_calendar_date IS NULL OR length(monthly_calendar_date) = 10), CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL)), CHECK (collection_id IS NULL OR monthly_section IS NULL), CHECK ((monthly_section = 'calendar' AND monthly_calendar_date IS NOT NULL) OR (monthly_section IS NULL AND monthly_calendar_date IS NULL) OR (monthly_section = 'tasks' AND monthly_calendar_date IS NULL)));"
         }
       ]
     },
@@ -1153,7 +1153,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"migrations\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"source_entry_id\" TEXT NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT, \"destination_entry_id\" TEXT NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT, \"kind\" TEXT NOT NULL CHECK (kind IN ('migrated', 'scheduled')), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK(source_entry_id <> destination_entry_id));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"migrations\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"source_entry_id\" TEXT NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT, \"destination_entry_id\" TEXT NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT, \"kind\" TEXT NOT NULL CHECK (kind IN ('migrated', 'scheduled')), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK (source_entry_id <> destination_entry_id));"
         }
       ]
     },
@@ -1162,7 +1162,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"collection_references\" (\"collection_id\" TEXT NOT NULL REFERENCES collections(id)ON DELETE CASCADE, \"entry_id\" TEXT NOT NULL REFERENCES entries(id)ON DELETE CASCADE, \"ordinal\" INTEGER NOT NULL CHECK (ordinal >= 0), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), PRIMARY KEY(collection_id, entry_id), UNIQUE(collection_id, ordinal)) WITHOUT ROWID;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"collection_references\" (\"collection_id\" TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE, \"entry_id\" TEXT NOT NULL REFERENCES entries(id) ON DELETE CASCADE, \"ordinal\" INTEGER NOT NULL CHECK (ordinal >= 0), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), PRIMARY KEY (collection_id, entry_id), UNIQUE (collection_id, ordinal)) WITHOUT ROWID;"
         }
       ]
     },
@@ -1171,7 +1171,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"signifiers\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"kind\" TEXT NOT NULL CHECK (kind IN ('builtin', 'custom')), \"builtin_code\" TEXT UNIQUE, \"custom_label\" TEXT, \"custom_symbol\" TEXT, \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK((kind = 'builtin' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL)OR(kind = 'custom' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0)));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"signifiers\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"kind\" TEXT NOT NULL CHECK (kind IN ('builtin', 'custom')), \"builtin_code\" TEXT UNIQUE, \"custom_label\" TEXT, \"custom_symbol\" TEXT, \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK ((kind = 'builtin' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL) OR (kind = 'custom' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0)));"
         }
       ]
     },
@@ -1180,7 +1180,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"entry_signifiers\" (\"entry_id\" TEXT NOT NULL REFERENCES entries(id)ON DELETE CASCADE, \"signifier_id\" TEXT NOT NULL REFERENCES signifiers(id)ON DELETE CASCADE, PRIMARY KEY(entry_id, signifier_id)) WITHOUT ROWID;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"entry_signifiers\" (\"entry_id\" TEXT NOT NULL REFERENCES entries(id) ON DELETE CASCADE, \"signifier_id\" TEXT NOT NULL REFERENCES signifiers(id) ON DELETE CASCADE, PRIMARY KEY (entry_id, signifier_id)) WITHOUT ROWID;"
         }
       ]
     },
@@ -1189,7 +1189,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"index_items\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"ordinal\" INTEGER NOT NULL UNIQUE CHECK (ordinal >= 0), \"log_id\" TEXT REFERENCES logs(id)ON DELETE RESTRICT, \"collection_id\" TEXT REFERENCES collections(id)ON DELETE RESTRICT, \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL)));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"index_items\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"ordinal\" INTEGER NOT NULL UNIQUE CHECK (ordinal >= 0), \"log_id\" TEXT REFERENCES logs(id) ON DELETE RESTRICT, \"collection_id\" TEXT REFERENCES collections(id) ON DELETE RESTRICT, \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL)));"
         }
       ]
     },
@@ -1216,7 +1216,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"trackers\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"title\" TEXT NOT NULL CHECK (length(trim(title)) > 0), \"start_date\" TEXT NOT NULL CHECK (length(start_date) = 10), \"planned_end_date\" TEXT NOT NULL CHECK (length(planned_end_date) = 10), \"ended_date\" TEXT CHECK (ended_date IS NULL OR length(ended_date) = 10), \"color_slot\" INTEGER NOT NULL CHECK (color_slot BETWEEN 0 AND 4), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), CHECK(planned_end_date >= start_date), CHECK(ended_date IS NULL OR(ended_date >= start_date AND ended_date <= planned_end_date)));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"trackers\" (\"id\" TEXT NOT NULL PRIMARY KEY, \"title\" TEXT NOT NULL CHECK (length(trim(title)) > 0), \"start_date\" TEXT NOT NULL CHECK (length(start_date) = 10), \"planned_end_date\" TEXT NOT NULL CHECK (length(planned_end_date) = 10), \"ended_date\" TEXT CHECK (ended_date IS NULL OR length(ended_date) = 10), \"color_slot\" INTEGER NOT NULL CHECK (color_slot BETWEEN 0 AND 4), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), CHECK (planned_end_date >= start_date), CHECK (ended_date IS NULL OR (ended_date >= start_date AND ended_date <= planned_end_date)));"
         }
       ]
     },
@@ -1234,7 +1234,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"tracker_marks\" (\"tracker_id\" TEXT NOT NULL REFERENCES trackers(id)ON DELETE CASCADE, \"method_date\" TEXT NOT NULL CHECK (length(method_date) = 10), \"value\" INTEGER NOT NULL CHECK (value IN (-1, 1)), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), PRIMARY KEY(tracker_id, method_date)) WITHOUT ROWID;"
+          "sql": "CREATE TABLE IF NOT EXISTS \"tracker_marks\" (\"tracker_id\" TEXT NOT NULL REFERENCES trackers(id) ON DELETE CASCADE, \"method_date\" TEXT NOT NULL CHECK (length(method_date) = 10), \"value\" INTEGER NOT NULL CHECK (value IN (-1, 1)), \"created_at\" INTEGER NOT NULL CHECK (created_at >= 0), \"updated_at\" INTEGER NOT NULL CHECK (updated_at >= created_at), PRIMARY KEY (tracker_id, method_date)) WITHOUT ROWID;"
         }
       ]
     },
