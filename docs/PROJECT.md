@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Daymark is a minimal, local-first Bullet Journal application for Linux and Android. It is designed to preserve deliberate capture, reflection, migration, scheduling, indexing, and retrieval without turning the method into a generic productivity platform.
+Daymark is a minimal, local-first Bullet Journal application for Linux, Android, and iOS. It is designed to preserve deliberate capture, reflection, migration, scheduling, indexing, and retrieval without turning the method into a generic productivity platform.
 
 ## Supported product
 
@@ -10,6 +10,7 @@ Daymark currently supports:
 
 - Linux x64
 - Android
+- iOS (unsigned CI build, suitable for sideloading after re-signing)
 - English
 - Portuguese (Brazil)
 - Spanish

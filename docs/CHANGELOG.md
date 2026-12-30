@@ -2,7 +2,12 @@
 
 This file summarizes published Daymark releases and notable unreleased product changes. Detailed implementation history remains in Git commits and pull requests.
 
-## 1.0.0-beta.3 — Unreleased
+## 1.0.0-beta.4 — 2026-10-08
+
+- added an unsigned iOS CI build suitable for sideloading after re-signing
+- automated GitHub Release publication from version tags
+
+## 1.0.0-beta.3 — 2026-09-07
 
 ### Method fidelity and journal flow
 
