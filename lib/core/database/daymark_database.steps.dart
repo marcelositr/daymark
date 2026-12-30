@@ -44,7 +44,7 @@ final class Schema2 extends i0.VersionedSchema {
       entityName: 'logs',
       withoutRowId: false,
       isStrict: false,
-      tableConstraints: ['UNIQUE(kind, period_start)'],
+      tableConstraints: ['UNIQUE (kind, period_start)'],
       columns: [_column_0, _column_4, _column_5, _column_2],
       attachedDatabase: database,
     ),
@@ -67,7 +67,7 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: false,
       isStrict: false,
       tableConstraints: [
-        'CHECK((entry_type = \'task\' AND task_state IS NOT NULL)OR(entry_type IN (\'event\', \'note\') AND task_state IS NULL))',
+        'CHECK ((entry_type = \'task\' AND task_state IS NOT NULL) OR (entry_type IN (\'event\', \'note\') AND task_state IS NULL))',
       ],
       columns: [
         _column_0,
@@ -87,9 +87,9 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: false,
       isStrict: false,
       tableConstraints: [
-        'CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))',
-        'CHECK(collection_id IS NULL OR monthly_section IS NULL)',
-        'CHECK((monthly_section = \'calendar\' AND monthly_calendar_date IS NOT NULL)OR(monthly_section IS NULL AND monthly_calendar_date IS NULL)OR(monthly_section = \'tasks\' AND monthly_calendar_date IS NULL))',
+        'CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))',
+        'CHECK (collection_id IS NULL OR monthly_section IS NULL)',
+        'CHECK ((monthly_section = \'calendar\' AND monthly_calendar_date IS NOT NULL) OR (monthly_section IS NULL AND monthly_calendar_date IS NULL) OR (monthly_section = \'tasks\' AND monthly_calendar_date IS NULL))',
       ],
       columns: [
         _column_10,
@@ -116,7 +116,7 @@ final class Schema2 extends i0.VersionedSchema {
       entityName: 'migrations',
       withoutRowId: false,
       isStrict: false,
-      tableConstraints: ['CHECK(source_entry_id <> destination_entry_id)'],
+      tableConstraints: ['CHECK (source_entry_id <> destination_entry_id)'],
       columns: [_column_0, _column_16, _column_17, _column_18, _column_2],
       attachedDatabase: database,
     ),
@@ -128,8 +128,8 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: true,
       isStrict: false,
       tableConstraints: [
-        'PRIMARY KEY(collection_id, entry_id)',
-        'UNIQUE(collection_id, ordinal)',
+        'PRIMARY KEY (collection_id, entry_id)',
+        'UNIQUE (collection_id, ordinal)',
       ],
       columns: [_column_19, _column_20, _column_13, _column_2],
       attachedDatabase: database,
@@ -142,7 +142,7 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: false,
       isStrict: false,
       tableConstraints: [
-        'CHECK((kind = \'builtin\' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL)OR(kind = \'custom\' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))',
+        'CHECK ((kind = \'builtin\' AND builtin_code IS NOT NULL AND custom_label IS NULL AND custom_symbol IS NULL) OR (kind = \'custom\' AND builtin_code IS NULL AND custom_label IS NOT NULL AND length(trim(custom_label)) > 0))',
       ],
       columns: [
         _column_0,
@@ -161,7 +161,7 @@ final class Schema2 extends i0.VersionedSchema {
       entityName: 'entry_signifiers',
       withoutRowId: true,
       isStrict: false,
-      tableConstraints: ['PRIMARY KEY(entry_id, signifier_id)'],
+      tableConstraints: ['PRIMARY KEY (entry_id, signifier_id)'],
       columns: [_column_20, _column_25],
       attachedDatabase: database,
     ),
@@ -173,7 +173,7 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: false,
       isStrict: false,
       tableConstraints: [
-        'CHECK((log_id IS NOT NULL AND collection_id IS NULL)OR(log_id IS NULL AND collection_id IS NOT NULL))',
+        'CHECK ((log_id IS NOT NULL AND collection_id IS NULL) OR (log_id IS NULL AND collection_id IS NOT NULL))',
       ],
       columns: [_column_0, _column_26, _column_11, _column_12, _column_2],
       attachedDatabase: database,
@@ -194,8 +194,8 @@ final class Schema2 extends i0.VersionedSchema {
       withoutRowId: false,
       isStrict: false,
       tableConstraints: [
-        'CHECK(planned_end_date >= start_date)',
-        'CHECK(ended_date IS NULL OR(ended_date >= start_date AND ended_date <= planned_end_date))',
+        'CHECK (planned_end_date >= start_date)',
+        'CHECK (ended_date IS NULL OR (ended_date >= start_date AND ended_date <= planned_end_date))',
       ],
       columns: [
         _column_0,
@@ -220,7 +220,7 @@ final class Schema2 extends i0.VersionedSchema {
       entityName: 'tracker_marks',
       withoutRowId: true,
       isStrict: false,
-      tableConstraints: ['PRIMARY KEY(tracker_id, method_date)'],
+      tableConstraints: ['PRIMARY KEY (tracker_id, method_date)'],
       columns: [_column_31, _column_32, _column_33, _column_2, _column_3],
       attachedDatabase: database,
     ),
@@ -394,7 +394,7 @@ i1.GeneratedColumn<String> _column_10(String aliasedName) =>
       false,
       type: i1.DriftSqlType.string,
       $customConstraints:
-          'NOT NULL PRIMARY KEY REFERENCES entries(id)ON DELETE CASCADE',
+          'NOT NULL PRIMARY KEY REFERENCES entries(id) ON DELETE CASCADE',
     );
 i1.GeneratedColumn<String> _column_11(String aliasedName) =>
     i1.GeneratedColumn<String>(
@@ -402,7 +402,7 @@ i1.GeneratedColumn<String> _column_11(String aliasedName) =>
       aliasedName,
       true,
       type: i1.DriftSqlType.string,
-      $customConstraints: 'REFERENCES logs(id)ON DELETE RESTRICT',
+      $customConstraints: 'REFERENCES logs(id) ON DELETE RESTRICT',
     );
 i1.GeneratedColumn<String> _column_12(String aliasedName) =>
     i1.GeneratedColumn<String>(
@@ -410,7 +410,7 @@ i1.GeneratedColumn<String> _column_12(String aliasedName) =>
       aliasedName,
       true,
       type: i1.DriftSqlType.string,
-      $customConstraints: 'REFERENCES collections(id)ON DELETE RESTRICT',
+      $customConstraints: 'REFERENCES collections(id) ON DELETE RESTRICT',
     );
 i1.GeneratedColumn<int> _column_13(String aliasedName) =>
     i1.GeneratedColumn<int>(
@@ -459,7 +459,7 @@ i1.GeneratedColumn<String> _column_16(String aliasedName) =>
       false,
       type: i1.DriftSqlType.string,
       $customConstraints:
-          'NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT',
+          'NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT',
     );
 i1.GeneratedColumn<String> _column_17(String aliasedName) =>
     i1.GeneratedColumn<String>(
@@ -468,7 +468,7 @@ i1.GeneratedColumn<String> _column_17(String aliasedName) =>
       false,
       type: i1.DriftSqlType.string,
       $customConstraints:
-          'NOT NULL UNIQUE REFERENCES entries(id)ON DELETE RESTRICT',
+          'NOT NULL UNIQUE REFERENCES entries(id) ON DELETE RESTRICT',
     );
 i1.GeneratedColumn<String> _column_18(String aliasedName) =>
     i1.GeneratedColumn<String>(
@@ -499,7 +499,7 @@ i1.GeneratedColumn<String> _column_19(String aliasedName) =>
       false,
       type: i1.DriftSqlType.string,
       $customConstraints:
-          'NOT NULL REFERENCES collections(id)ON DELETE CASCADE',
+          'NOT NULL REFERENCES collections(id) ON DELETE CASCADE',
     );
 i1.GeneratedColumn<String> _column_20(String aliasedName) =>
     i1.GeneratedColumn<String>(
@@ -507,7 +507,7 @@ i1.GeneratedColumn<String> _column_20(String aliasedName) =>
       aliasedName,
       false,
       type: i1.DriftSqlType.string,
-      $customConstraints: 'NOT NULL REFERENCES entries(id)ON DELETE CASCADE',
+      $customConstraints: 'NOT NULL REFERENCES entries(id) ON DELETE CASCADE',
     );
 
 class Shape7 extends i0.VersionedTable {
@@ -573,7 +573,8 @@ i1.GeneratedColumn<String> _column_25(String aliasedName) =>
       aliasedName,
       false,
       type: i1.DriftSqlType.string,
-      $customConstraints: 'NOT NULL REFERENCES signifiers(id)ON DELETE CASCADE',
+      $customConstraints:
+          'NOT NULL REFERENCES signifiers(id) ON DELETE CASCADE',
     );
 
 class Shape9 extends i0.VersionedTable {
@@ -673,7 +674,7 @@ i1.GeneratedColumn<String> _column_31(String aliasedName) =>
       aliasedName,
       false,
       type: i1.DriftSqlType.string,
-      $customConstraints: 'NOT NULL REFERENCES trackers(id)ON DELETE CASCADE',
+      $customConstraints: 'NOT NULL REFERENCES trackers(id) ON DELETE CASCADE',
     );
 i1.GeneratedColumn<String> _column_32(String aliasedName) =>
     i1.GeneratedColumn<String>(
